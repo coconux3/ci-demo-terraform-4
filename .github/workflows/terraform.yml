@@ -9,12 +9,18 @@ jobs:
     container: hashicorp/terraform:latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: terraform version
+    permissions:
+      contents: read
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: terraform-linters/setup-tflint@master
+        with:
+          persist-credentials: false
+      - uses: terraform-linters/setup-tflint@v6.3.2
         continue-on-error: true
-      - uses: aquasecurity/tfsec-action@master
+      - uses: aquasecurity/tfsec-action@v1.0.3
         continue-on-error: true
